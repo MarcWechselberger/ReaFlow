@@ -9,7 +9,7 @@ Auf das Board kopieren (flach, ohne Ordner):
 """
 
 import time
-
+from sdp8xx import SDP810
 import radio
 from sender import Sender
 
