@@ -1,0 +1,424 @@
+ 1398787 ms  Beatmung     #1    Beatmung     Volumen  470 ml  Dauer  940 ms
+ 1399004 ms  Kompression  #938  Lebenszeichen
+ 1399324 ms  Kompression  #939  Kompression  Tiefe  56.0 mm  Frequenz 110.0/min
+ 1399774 ms  Beatmung     #2    Lebenszeichen
+ 1399884 ms  Kompression  #940  Kompression  Tiefe  59.0 mm  Frequenz 110.0/min
+ 1400004 ms  Kompression  #941  Lebenszeichen
+ 1400414 ms  Kompression  #942  Kompression  Tiefe  62.0 mm  Frequenz 110.0/min
+ 1400774 ms  Beatmung     #3    Lebenszeichen
+ 1400964 ms  Kompression  #943  Kompression  Tiefe  45.0 mm  Frequenz 110.0/min  NICHT ENTLASTET
+ 1401014 ms  Kompression  #944  Lebenszeichen
+ 1401264 ms  Beatmung     #4    Beatmung     Volumen  540 ml  Dauer  980 ms
+ 1401504 ms  Kompression  #945  Kompression  Tiefe  48.0 mm  Frequenz 110.0/min
+ 1401774 ms  Beatmung     #5    Lebenszeichen
+ 1402014 ms  Kompression  #946  Lebenszeichen
+ 1402054 ms  Kompression  #947  Kompression  Tiefe  51.0 mm  Frequenz 110.0/min
+ 1402594 ms  Kompression  #948  Kompression  Tiefe  54.0 mm  Frequenz 110.0/min
+ 1402774 ms  Beatmung     #6    Lebenszeichen
+ 1403014 ms  Kompression  #949  Lebenszeichen
+ 1403144 ms  Kompression  #950  Kompression  Tiefe  57.0 mm  Frequenz 110.0/min
+ 1403694 ms  Kompression  #951  Kompression  Tiefe  60.0 mm  Frequenz 110.0/min
+ 1403784 ms  Beatmung     #7    Lebenszeichen
+ 1404014 ms  Kompression  #952  Lebenszeichen
+ 1404234 ms  Kompression  #953  Kompression  Tiefe  63.0 mm  Frequenz 110.0/min
+ 1404784 ms  Kompression  #954  Kompression  Tiefe  46.0 mm  Frequenz 110.0/min  NICHT ENTLASTET
+ 1404787 ms  Beatmung     #8    Lebenszeichen
+ 1405014 ms  Kompression  #955  Lebenszeichen
+ 1405324 ms  Kompression  #956  Kompression  Tiefe  49.0 mm  Frequenz 110.0/min
+ 1405784 ms  Beatmung     #9    Lebenszeichen
+ 1405864 ms  Kompression  #957  Kompression  Tiefe  52.0 mm  Frequenz 110.0/min
+ 1406024 ms  Kompression  #958  Lebenszeichen
+ 1406414 ms  Kompression  #959  Kompression  Tiefe  55.0 mm  Frequenz 110.0/min
+ 1406784 ms  Beatmung     #10   Lebenszeichen
+ 1407034 ms  Kompression  #960  Lebenszeichen
+ 1407794 ms  Beatmung     #11   Lebenszeichen
+ 1408024 ms  Kompression  #961  Lebenszeichen
+ 1408784 ms  Beatmung     #12   Lebenszeichen
+ 1409024 ms  Kompression  #962  Lebenszeichen
+ 1409794 ms  Beatmung     #13   Lebenszeichen
+ 1410034 ms  Kompression  #963  Lebenszeichen
+ 1410794 ms  Beatmung     #14   Lebenszeichen
+ 1411034 ms  Kompression  #964  Lebenszeichen
+ 1411414 ms  Kompression  #965  Kompression  Tiefe  58.0 mm  Frequenz 110.0/min
+ 1411794 ms  Beatmung     #15   Lebenszeichen
+ 1411964 ms  Kompression  #966  Kompression  Tiefe  61.0 mm  Frequenz 110.0/min
+ 1412034 ms  Kompression  #967  Lebenszeichen
+ 1412504 ms  Kompression  #968  Kompression  Tiefe  64.0 mm  Frequenz 110.0/min
+ 1412794 ms  Beatmung     #16   Lebenszeichen
+ 1413034 ms  Kompression  #969  Lebenszeichen
+ 1413044 ms  Kompression  #970  Kompression  Tiefe  47.0 mm  Frequenz 110.0/min  NICHT ENTLASTET
+ 1413594 ms  Kompression  #971  Kompression  Tiefe  50.0 mm  Frequenz 110.0/min
+ 1413794 ms  Beatmung     #17   Lebenszeichen
+ 1414044 ms  Kompression  #972  Lebenszeichen
+ 1414134 ms  Kompression  #973  Kompression  Tiefe  53.0 mm  Frequenz 110.0/min
+ 1414684 ms  Kompression  #974  Kompression  Tiefe  56.0 mm  Frequenz 110.0/min
+ 1414794 ms  Beatmung     #18   Lebenszeichen
+ 1415044 ms  Kompression  #975  Lebenszeichen
+ 1415224 ms  Kompression  #976  Kompression  Tiefe  59.0 mm  Frequenz 110.0/min
+ 1415774 ms  Kompression  #977  Kompression  Tiefe  62.0 mm  Frequenz 110.0/min
+ 1415794 ms  Beatmung     #19   Lebenszeichen
+ 1416044 ms  Kompression  #978  Lebenszeichen
+ 1416314 ms  Kompression  #979  Kompression  Tiefe  45.0 mm  Frequenz 110.0/min
+ 1416794 ms  Beatmung     #20   Lebenszeichen
+ 1416864 ms  Kompression  #980  Kompression  Tiefe  48.0 mm  Frequenz 110.0/min  NICHT ENTLASTET
+ 1417044 ms  Kompression  #981  Lebenszeichen
+ 1417404 ms  Kompression  #982  Kompression  Tiefe  51.0 mm  Frequenz 110.0/min
+ 1417794 ms  Beatmung     #21   Lebenszeichen
+ 1417954 ms  Kompression  #983  Kompression  Tiefe  54.0 mm  Frequenz 110.0/min
+ 1418044 ms  Kompression  #984  Lebenszeichen
+ 1418504 ms  Kompression  #985  Kompression  Tiefe  57.0 mm  Frequenz 110.0/min
+ 1418794 ms  Beatmung     #22   Lebenszeichen
+ 1419044 ms  Kompression  #986  Kompression  Tiefe  60.0 mm  Frequenz 110.0/min
+ 1419047 ms  Kompression  #987  Lebenszeichen
+ 1419584 ms  Kompression  #988  Kompression  Tiefe  63.0 mm  Frequenz 110.0/min
+ 1419774 ms  Beatmung     #23   Beatmung     Volumen  610 ml  Dauer 1020 ms
+ 1419804 ms  Beatmung     #24   Lebenszeichen
+ 1420054 ms  Kompression  #989  Lebenszeichen
+ 1420134 ms  Kompression  #990  Kompression  Tiefe  46.0 mm  Frequenz 110.0/min
+ 1420674 ms  Kompression  #991  Kompression  Tiefe  49.0 mm  Frequenz 110.0/min  NICHT ENTLASTET
+ 1420794 ms  Beatmung     #25   Lebenszeichen
+ 1421054 ms  Kompression  #992  Lebenszeichen
+ 1421224 ms  Kompression  #993  Kompression  Tiefe  52.0 mm  Frequenz 110.0/min
+ 1421774 ms  Kompression  #994  Kompression  Tiefe  55.0 mm  Frequenz 110.0/min
+ 1421794 ms  Beatmung     #26   Lebenszeichen
+ 1422054 ms  Kompression  #995  Lebenszeichen
+ 1422264 ms  Beatmung     #27   Beatmung     Volumen  680 ml  Dauer 1060 ms
+ 1422314 ms  Kompression  #996  Kompression  Tiefe  58.0 mm  Frequenz 110.0/min
+ 1422804 ms  Beatmung     #28   Lebenszeichen
+ 1422854 ms  Kompression  #997  Kompression  Tiefe  61.0 mm  Frequenz 110.0/min
+ 1423054 ms  Kompression  #998  Lebenszeichen
+ 1423404 ms  Kompression  #999  Kompression  Tiefe  64.0 mm  Frequenz 110.0/min
+ 1423804 ms  Beatmung     #29   Lebenszeichen
+ 1423944 ms  Kompression  #1000 Kompression  Tiefe  47.0 mm  Frequenz 110.0/min
+ 1424054 ms  Kompression  #1001 Lebenszeichen
+ 1424494 ms  Kompression  #1002 Kompression  Tiefe  50.0 mm  Frequenz 110.0/min  NICHT ENTLASTET
+ 1424804 ms  Beatmung     #30   Lebenszeichen
+ 1425034 ms  Kompression  #1003 Kompression  Tiefe  53.0 mm  Frequenz 110.0/min
+ 1425054 ms  Kompression  #1004 Lebenszeichen
+ 1425584 ms  Kompression  #1005 Kompression  Tiefe  56.0 mm  Frequenz 110.0/min
+ 1425804 ms  Beatmung     #31   Lebenszeichen
+ 1426064 ms  Kompression  #1006 Lebenszeichen
+ 1426134 ms  Kompression  #1007 Kompression  Tiefe  59.0 mm  Frequenz 110.0/min
+ 1426674 ms  Kompression  #1008 Kompression  Tiefe  62.0 mm  Frequenz 110.0/min
+ 1426804 ms  Beatmung     #32   Lebenszeichen
+ 1427064 ms  Kompression  #1009 Lebenszeichen
+ 1427214 ms  Kompression  #1010 Kompression  Tiefe  45.0 mm  Frequenz 110.0/min
+ 1427804 ms  Beatmung     #33   Lebenszeichen
+ 1428064 ms  Kompression  #1011 Lebenszeichen
+ 1428804 ms  Beatmung     #34   Lebenszeichen
+ 1429064 ms  Kompression  #1012 Lebenszeichen
+ 1429804 ms  Beatmung     #35   Lebenszeichen
+ 1430064 ms  Kompression  #1013 Lebenszeichen
+ 1430804 ms  Beatmung     #36   Lebenszeichen
+ 1431064 ms  Kompression  #1014 Lebenszeichen
+ 1431814 ms  Beatmung     #37   Lebenszeichen
+ 1432064 ms  Kompression  #1015 Lebenszeichen
+ 1432224 ms  Kompression  #1016 Kompression  Tiefe  48.0 mm  Frequenz 110.0/min
+ 1432764 ms  Kompression  #1017 Kompression  Tiefe  51.0 mm  Frequenz 110.0/min  NICHT ENTLASTET
+ 1432814 ms  Beatmung     #38   Lebenszeichen
+ 1433074 ms  Kompression  #1018 Lebenszeichen
+ 1433304 ms  Kompression  #1019 Kompression  Tiefe  54.0 mm  Frequenz 110.0/min
+ 1433824 ms  Beatmung     #39   Lebenszeichen
+ 1433854 ms  Kompression  #1020 Kompression  Tiefe  57.0 mm  Frequenz 110.0/min
+ 1434074 ms  Kompression  #1021 Lebenszeichen
+ 1434394 ms  Kompression  #1022 Kompression  Tiefe  60.0 mm  Frequenz 110.0/min
+ 1434824 ms  Beatmung     #40   Lebenszeichen
+ 1434944 ms  Kompression  #1023 Kompression  Tiefe  63.0 mm  Frequenz 110.0/min
+ 1435074 ms  Kompression  #1024 Lebenszeichen
+ 1435484 ms  Kompression  #1025 Kompression  Tiefe  46.0 mm  Frequenz 110.0/min
+ 1435824 ms  Beatmung     #41   Lebenszeichen
+ 1436034 ms  Kompression  #1026 Kompression  Tiefe  49.0 mm  Frequenz 110.0/min
+ 1436074 ms  Kompression  #1027 Lebenszeichen
+ 1436574 ms  Kompression  #1028 Kompression  Tiefe  52.0 mm  Frequenz 110.0/min  NICHT ENTLASTET
+ 1436824 ms  Beatmung     #42   Lebenszeichen
+ 1437824 ms  Beatmung     #43   Lebenszeichen
+ 1438824 ms  Beatmung     #44   Lebenszeichen
+ 1439643 ms  AUSFALL: Kompression sendet seit 3 s nichts
+ 1439824 ms  Beatmung     #45   Lebenszeichen
+ 1440774 ms  Beatmung     #46   Beatmung     Volumen  450 ml  Dauer 1100 ms
+ 1440824 ms  Beatmung     #47   Lebenszeichen
+ 1441824 ms  Beatmung     #48   Lebenszeichen
+ 1442824 ms  Beatmung     #49   Lebenszeichen
+ 1443264 ms  Beatmung     #50   Beatmung     Volumen  520 ml  Dauer 1140 ms
+ 1443834 ms  Beatmung     #51   Lebenszeichen
+ 1446873 ms  AUSFALL: Beatmung sendet seit 3 s nichts
+ 1449034 ms  Kompression  #0    Lebenszeichen  (wieder da)
+ 1449044 ms  Kompression  #1    Kompression  Tiefe  48.0 mm  Frequenz 110.0/min
+ 1449584 ms  Kompression  #2    Kompression  Tiefe  51.0 mm  Frequenz 110.0/min
+ 1450044 ms  Kompression  #3    Lebenszeichen
+ 1450134 ms  Kompression  #4    Kompression  Tiefe  54.0 mm  Frequenz 110.0/min
+ 1450674 ms  Kompression  #5    Kompression  Tiefe  57.0 mm  Frequenz 110.0/min
+ 1451044 ms  Kompression  #6    Lebenszeichen
+ 1451224 ms  Kompression  #7    Kompression  Tiefe  60.0 mm  Frequenz 110.0/min
+ 1451764 ms  Kompression  #8    Kompression  Tiefe  63.0 mm  Frequenz 110.0/min
+ 1452044 ms  Kompression  #9    Lebenszeichen
+ 1452304 ms  Kompression  #10   Kompression  Tiefe  46.0 mm  Frequenz 110.0/min  NICHT ENTLASTET
+ 1452854 ms  Kompression  #11   Kompression  Tiefe  49.0 mm  Frequenz 110.0/min
+ 1453044 ms  Kompression  #12   Lebenszeichen
+ 1453404 ms  Kompression  #13   Kompression  Tiefe  52.0 mm  Frequenz 110.0/min
+ 1453944 ms  Kompression  #14   Kompression  Tiefe  55.0 mm  Frequenz 110.0/min
+ 1454054 ms  Kompression  #15   Lebenszeichen
+ 1454494 ms  Kompression  #16   Kompression  Tiefe  58.0 mm  Frequenz 110.0/min
+ 1455034 ms  Kompression  #17   Kompression  Tiefe  61.0 mm  Frequenz 110.0/min
+ 1455054 ms  Kompression  #18   Lebenszeichen
+ 1455584 ms  Kompression  #19   Kompression  Tiefe  64.0 mm  Frequenz 110.0/min
+ 1456054 ms  Kompression  #20   Lebenszeichen
+ 1456124 ms  Kompression  #21   Kompression  Tiefe  47.0 mm  Frequenz 110.0/min  NICHT ENTLASTET
+ 1456674 ms  Kompression  #22   Kompression  Tiefe  50.0 mm  Frequenz 110.0/min
+ 1457054 ms  Kompression  #23   Lebenszeichen
+ 1457214 ms  Kompression  #24   Kompression  Tiefe  53.0 mm  Frequenz 110.0/min
+ 1457764 ms  Kompression  #25   Kompression  Tiefe  56.0 mm  Frequenz 110.0/min
+ 1458054 ms  Kompression  #26   Lebenszeichen
+ 1458304 ms  Kompression  #27   Kompression  Tiefe  59.0 mm  Frequenz 110.0/min
+ 1458854 ms  Kompression  #28   Kompression  Tiefe  62.0 mm  Frequenz 110.0/min
+ 1459064 ms  Kompression  #29   Lebenszeichen
+ 1459394 ms  Kompression  #30   Kompression  Tiefe  45.0 mm  Frequenz 110.0/min
+ 1459944 ms  Kompression  #31   Kompression  Tiefe  48.0 mm  Frequenz 110.0/min  NICHT ENTLASTET
+ 1460064 ms  Kompression  #32   Lebenszeichen
+ 1460494 ms  Kompression  #33   Kompression  Tiefe  51.0 mm  Frequenz 110.0/min
+ 1461034 ms  Kompression  #34   Kompression  Tiefe  54.0 mm  Frequenz 110.0/min
+ 1461064 ms  Kompression  #35   Lebenszeichen
+ 1461574 ms  Kompression  #36   Kompression  Tiefe  57.0 mm  Frequenz 110.0/min
+ 1462064 ms  Kompression  #37   Lebenszeichen
+ 1462134 ms  Kompression  #38   Kompression  Tiefe  60.0 mm  Frequenz 110.0/min
+ 1462664 ms  Kompression  #39   Kompression  Tiefe  63.0 mm  Frequenz 110.0/min
+ 1463074 ms  Kompression  #40   Lebenszeichen
+ 1463204 ms  Kompression  #41   Kompression  Tiefe  46.0 mm  Frequenz 110.0/min
+ 1463754 ms  Kompression  #42   Kompression  Tiefe  49.0 mm  Frequenz 110.0/min  NICHT ENTLASTET
+ 1464074 ms  Kompression  #43   Lebenszeichen
+ 1464304 ms  Kompression  #44   Kompression  Tiefe  52.0 mm  Frequenz 110.0/min
+ 1464844 ms  Kompression  #45   Kompression  Tiefe  55.0 mm  Frequenz 110.0/min
+ 1465074 ms  Kompression  #46   Lebenszeichen
+ 1466074 ms  Kompression  #47   Lebenszeichen
+ 1467074 ms  Kompression  #48   Lebenszeichen
+ 1468074 ms  Kompression  #49   Lebenszeichen
+ 1469074 ms  Kompression  #50   Lebenszeichen
+ 1469844 ms  Kompression  #51   Kompression  Tiefe  58.0 mm  Frequenz 110.0/min
+ 1470084 ms  Kompression  #52   Lebenszeichen
+ 1470394 ms  Kompression  #53   Kompression  Tiefe  61.0 mm  Frequenz 110.0/min
+ 1470934 ms  Kompression  #54   Kompression  Tiefe  64.0 mm  Frequenz 110.0/min
+ 1471084 ms  Kompression  #55   Lebenszeichen
+ 1471474 ms  Kompression  #56   Kompression  Tiefe  47.0 mm  Frequenz 110.0/min
+ 1472024 ms  Kompression  #57   Kompression  Tiefe  50.0 mm  Frequenz 110.0/min  NICHT ENTLASTET
+ 1472094 ms  Kompression  #58   Lebenszeichen
+ 1472574 ms  Kompression  #59   Kompression  Tiefe  53.0 mm  Frequenz 110.0/min
+ 1473094 ms  Kompression  #60   Lebenszeichen
+ 1473114 ms  Kompression  #61   Kompression  Tiefe  56.0 mm  Frequenz 110.0/min
+ 1473664 ms  Kompression  #62   Kompression  Tiefe  59.0 mm  Frequenz 110.0/min
+ 1474094 ms  Kompression  #63   Lebenszeichen
+ 1474214 ms  Kompression  #64   Kompression  Tiefe  62.0 mm  Frequenz 110.0/min
+ 1474754 ms  Kompression  #65   Kompression  Tiefe  45.0 mm  Frequenz 110.0/min
+ 1475104 ms  Kompression  #66   Lebenszeichen
+ 1475294 ms  Kompression  #67   Kompression  Tiefe  48.0 mm  Frequenz 110.0/min
+ 1475654 ms  Beatmung     #0    Lebenszeichen  (wieder da)
+ 1475656 ms  Beatmung     #1    Beatmung     Volumen  470 ml  Dauer  940 ms
+ 1475834 ms  Kompression  #68   Kompression  Tiefe  51.0 mm  Frequenz 110.0/min  NICHT ENTLASTET
+ 1476104 ms  Kompression  #69   Lebenszeichen
+ 1476384 ms  Kompression  #70   Kompression  Tiefe  54.0 mm  Frequenz 110.0/min
+ 1476644 ms  Beatmung     #2    Lebenszeichen
+ 1476934 ms  Kompression  #71   Kompression  Tiefe  57.0 mm  Frequenz 110.0/min
+ 1477104 ms  Kompression  #72   Lebenszeichen
+ 1477474 ms  Kompression  #73   Kompression  Tiefe  60.0 mm  Frequenz 110.0/min
+ 1477644 ms  Beatmung     #3    Lebenszeichen
+ 1478024 ms  Kompression  #74   Kompression  Tiefe  63.0 mm  Frequenz 110.0/min
+ 1478114 ms  Kompression  #75   Lebenszeichen
+ 1478154 ms  Beatmung     #4    Beatmung     Volumen  540 ml  Dauer  980 ms
+ 1478564 ms  Kompression  #76   Kompression  Tiefe  46.0 mm  Frequenz 110.0/min
+ 1478644 ms  Beatmung     #5    Lebenszeichen
+ 1479114 ms  Kompression  #77   Lebenszeichen
+ 1479116 ms  Kompression  #78   Kompression  Tiefe  49.0 mm  Frequenz 110.0/min
+ 1479654 ms  Beatmung     #6    Lebenszeichen
+ 1479656 ms  Kompression  #79   Kompression  Tiefe  52.0 mm  Frequenz 110.0/min  NICHT ENTLASTET
+ 1480114 ms  Kompression  #80   Lebenszeichen
+ 1480204 ms  Kompression  #81   Kompression  Tiefe  55.0 mm  Frequenz 110.0/min
+ 1480654 ms  Beatmung     #7    Lebenszeichen
+ 1480744 ms  Kompression  #82   Kompression  Tiefe  58.0 mm  Frequenz 110.0/min
+ 1481114 ms  Kompression  #83   Lebenszeichen
+ 1481294 ms  Kompression  #84   Kompression  Tiefe  61.0 mm  Frequenz 110.0/min
+ 1481654 ms  Beatmung     #8    Lebenszeichen
+ 1481834 ms  Kompression  #85   Kompression  Tiefe  64.0 mm  Frequenz 110.0/min
+ 1482114 ms  Kompression  #86   Lebenszeichen
+ 1482384 ms  Kompression  #87   Kompression  Tiefe  47.0 mm  Frequenz 110.0/min
+ 1482654 ms  Beatmung     #9    Lebenszeichen
+ 1482924 ms  Kompression  #88   Kompression  Tiefe  50.0 mm  Frequenz 110.0/min
+ 1483114 ms  Kompression  #89   Lebenszeichen
+ 1483474 ms  Kompression  #90   Kompression  Tiefe  53.0 mm  Frequenz 110.0/min  NICHT ENTLASTET
+ 1483654 ms  Beatmung     #10   Lebenszeichen
+ 1484014 ms  Kompression  #91   Kompression  Tiefe  56.0 mm  Frequenz 110.0/min
+ 1484114 ms  Kompression  #92   Lebenszeichen
+ 1484564 ms  Kompression  #93   Kompression  Tiefe  59.0 mm  Frequenz 110.0/min
+ 1484664 ms  Beatmung     #11   Lebenszeichen
+ 1485104 ms  Kompression  #94   Kompression  Tiefe  62.0 mm  Frequenz 110.0/min
+ 1485114 ms  Kompression  #95   Lebenszeichen
+ 1485644 ms  Kompression  #96   Kompression  Tiefe  45.0 mm  Frequenz 110.0/min
+ 1485664 ms  Beatmung     #12   Lebenszeichen
+ 1486124 ms  Kompression  #97   Lebenszeichen
+ 1486664 ms  Beatmung     #13   Lebenszeichen
+ 1487124 ms  Kompression  #98   Lebenszeichen
+ 1487664 ms  Beatmung     #14   Lebenszeichen
+ 1488124 ms  Kompression  #99   Lebenszeichen
+ 1488664 ms  Beatmung     #15   Lebenszeichen
+ 1489134 ms  Kompression  #100  Lebenszeichen
+ 1489674 ms  Beatmung     #16   Lebenszeichen
+ 1490134 ms  Kompression  #101  Lebenszeichen
+ 1490654 ms  Kompression  #102  Kompression  Tiefe  48.0 mm  Frequenz 110.0/min
+ 1490674 ms  Beatmung     #17   Lebenszeichen
+ 1491134 ms  Kompression  #103  Lebenszeichen
+ 1491194 ms  Kompression  #104  Kompression  Tiefe  51.0 mm  Frequenz 110.0/min
+ 1491674 ms  Beatmung     #18   Lebenszeichen
+ 1491734 ms  Kompression  #105  Kompression  Tiefe  54.0 mm  Frequenz 110.0/min  NICHT ENTLASTET
+ 1492134 ms  Kompression  #106  Lebenszeichen
+ 1492284 ms  Kompression  #107  Kompression  Tiefe  57.0 mm  Frequenz 110.0/min
+ 1492674 ms  Beatmung     #19   Lebenszeichen
+ 1492834 ms  Kompression  #108  Kompression  Tiefe  60.0 mm  Frequenz 110.0/min
+ 1493144 ms  Kompression  #109  Lebenszeichen
+ 1493374 ms  Kompression  #110  Kompression  Tiefe  63.0 mm  Frequenz 110.0/min
+ 1493674 ms  Beatmung     #20   Lebenszeichen
+ 1493914 ms  Kompression  #111  Kompression  Tiefe  46.0 mm  Frequenz 110.0/min
+ 1494144 ms  Kompression  #112  Lebenszeichen
+ 1494464 ms  Kompression  #113  Kompression  Tiefe  49.0 mm  Frequenz 110.0/min
+ 1494674 ms  Beatmung     #21   Lebenszeichen
+ 1495004 ms  Kompression  #114  Kompression  Tiefe  52.0 mm  Frequenz 110.0/min
+ 1495144 ms  Kompression  #115  Lebenszeichen
+ 1495564 ms  Kompression  #116  Kompression  Tiefe  55.0 mm  Frequenz 110.0/min  NICHT ENTLASTET
+ 1495674 ms  Beatmung     #22   Lebenszeichen
+ 1496094 ms  Kompression  #117  Kompression  Tiefe  58.0 mm  Frequenz 110.0/min
+ 1496144 ms  Kompression  #118  Lebenszeichen
+ 1496644 ms  Kompression  #119  Kompression  Tiefe  61.0 mm  Frequenz 110.0/min
+ 1496647 ms  Beatmung     #23   Beatmung     Volumen  610 ml  Dauer 1020 ms
+ 1496674 ms  Beatmung     #24   Lebenszeichen
+ 1497154 ms  Kompression  #120  Lebenszeichen
+ 1497194 ms  Kompression  #121  Kompression  Tiefe  64.0 mm  Frequenz 110.0/min
+ 1497674 ms  Beatmung     #25   Lebenszeichen
+ 1497734 ms  Kompression  #122  Kompression  Tiefe  47.0 mm  Frequenz 110.0/min
+ 1498144 ms  Kompression  #123  Lebenszeichen
+ 1498284 ms  Kompression  #124  Kompression  Tiefe  50.0 mm  Frequenz 110.0/min
+ 1498684 ms  Beatmung     #26   Lebenszeichen
+ 1498824 ms  Kompression  #125  Kompression  Tiefe  53.0 mm  Frequenz 110.0/min
+ 1499144 ms  Beatmung     #27   Beatmung     Volumen  680 ml  Dauer 1060 ms
+ 1499146 ms  Kompression  #126  Lebenszeichen
+ 1499364 ms  Kompression  #127  Kompression  Tiefe  56.0 mm  Frequenz 110.0/min  NICHT ENTLASTET
+ 1499684 ms  Beatmung     #28   Lebenszeichen
+ 1499914 ms  Kompression  #128  Kompression  Tiefe  59.0 mm  Frequenz 110.0/min
+ 1500154 ms  Kompression  #129  Lebenszeichen
+ 1500454 ms  Kompression  #130  Kompression  Tiefe  62.0 mm  Frequenz 110.0/min
+ 1500684 ms  Beatmung     #29   Lebenszeichen
+ 1501004 ms  Kompression  #131  Kompression  Tiefe  45.0 mm  Frequenz 110.0/min
+ 1501154 ms  Kompression  #132  Lebenszeichen
+ 1501544 ms  Kompression  #133  Kompression  Tiefe  48.0 mm  Frequenz 110.0/min
+ 1501684 ms  Beatmung     #30   Lebenszeichen
+ 1502094 ms  Kompression  #134  Kompression  Tiefe  51.0 mm  Frequenz 110.0/min
+ 1502154 ms  Kompression  #135  Lebenszeichen
+ 1502634 ms  Kompression  #136  Kompression  Tiefe  54.0 mm  Frequenz 110.0/min
+ 1502684 ms  Beatmung     #31   Lebenszeichen
+ 1503164 ms  Kompression  #137  Lebenszeichen
+ 1503184 ms  Kompression  #138  Kompression  Tiefe  57.0 mm  Frequenz 110.0/min  NICHT ENTLASTET
+ 1503684 ms  Beatmung     #32   Lebenszeichen
+ 1503734 ms  Kompression  #139  Kompression  Tiefe  60.0 mm  Frequenz 110.0/min
+ 1504164 ms  Kompression  #140  Lebenszeichen
+ 1504274 ms  Kompression  #141  Kompression  Tiefe  63.0 mm  Frequenz 110.0/min
+ 1504694 ms  Beatmung     #33   Lebenszeichen
+ 1504824 ms  Kompression  #142  Kompression  Tiefe  46.0 mm  Frequenz 110.0/min
+ 1505174 ms  Kompression  #143  Lebenszeichen
+ 1505364 ms  Kompression  #144  Kompression  Tiefe  49.0 mm  Frequenz 110.0/min
+ 1505694 ms  Beatmung     #34   Lebenszeichen
+ 1505904 ms  Kompression  #145  Kompression  Tiefe  52.0 mm  Frequenz 110.0/min
+ 1506164 ms  Kompression  #146  Lebenszeichen
+ 1506464 ms  Kompression  #147  Kompression  Tiefe  55.0 mm  Frequenz 110.0/min
+ 1506694 ms  Beatmung     #35   Lebenszeichen
+ 1507174 ms  Kompression  #148  Lebenszeichen
+ 1507694 ms  Beatmung     #36   Lebenszeichen
+ 1508174 ms  Kompression  #149  Lebenszeichen
+ 1508694 ms  Beatmung     #37   Lebenszeichen
+ 1509174 ms  Kompression  #150  Lebenszeichen
+ 1509694 ms  Beatmung     #38   Lebenszeichen
+ 1510174 ms  Kompression  #151  Lebenszeichen
+ 1510694 ms  Beatmung     #39   Lebenszeichen
+ 1511174 ms  Kompression  #152  Lebenszeichen
+ 1511454 ms  Kompression  #153  Kompression  Tiefe  58.0 mm  Frequenz 110.0/min  NICHT ENTLASTET
+ 1511704 ms  Beatmung     #40   Lebenszeichen
+ 1512004 ms  Kompression  #154  Kompression  Tiefe  61.0 mm  Frequenz 110.0/min
+ 1512174 ms  Kompression  #155  Lebenszeichen
+ 1512544 ms  Kompression  #156  Kompression  Tiefe  64.0 mm  Frequenz 110.0/min
+ 1512704 ms  Beatmung     #41   Lebenszeichen
+ 1513094 ms  Kompression  #157  Kompression  Tiefe  47.0 mm  Frequenz 110.0/min
+ 1513184 ms  Kompression  #158  Lebenszeichen
+ 1513644 ms  Kompression  #159  Kompression  Tiefe  50.0 mm  Frequenz 110.0/min
+ 1513704 ms  Beatmung     #42   Lebenszeichen
+ 1514184 ms  Kompression  #160  Kompression  Tiefe  53.0 mm  Frequenz 110.0/min
+ 1514187 ms  Kompression  #161  Lebenszeichen
+ 1514704 ms  Beatmung     #43   Lebenszeichen
+ 1514724 ms  Kompression  #162  Kompression  Tiefe  56.0 mm  Frequenz 110.0/min
+ 1515194 ms  Kompression  #163  Lebenszeichen
+ 1515274 ms  Kompression  #164  Kompression  Tiefe  59.0 mm  Frequenz 110.0/min  NICHT ENTLASTET
+ 1515704 ms  Beatmung     #44   Lebenszeichen
+ 1515814 ms  Kompression  #165  Kompression  Tiefe  62.0 mm  Frequenz 110.0/min
+ 1516194 ms  Kompression  #166  Lebenszeichen
+ 1516364 ms  Kompression  #167  Kompression  Tiefe  45.0 mm  Frequenz 110.0/min
+ 1516704 ms  Beatmung     #45   Lebenszeichen
+ 1516904 ms  Kompression  #168  Kompression  Tiefe  48.0 mm  Frequenz 110.0/min
+ 1517194 ms  Kompression  #169  Lebenszeichen
+ 1517454 ms  Kompression  #170  Kompression  Tiefe  51.0 mm  Frequenz 110.0/min
+ 1517644 ms  Beatmung     #46   Beatmung     Volumen  450 ml  Dauer 1100 ms
+ 1517704 ms  Beatmung     #47   Lebenszeichen
+ 1517994 ms  Kompression  #171  Kompression  Tiefe  54.0 mm  Frequenz 110.0/min
+ 1518194 ms  Kompression  #172  Lebenszeichen
+ 1518544 ms  Kompression  #173  Kompression  Tiefe  57.0 mm  Frequenz 110.0/min
+ 1518704 ms  Beatmung     #48   Lebenszeichen
+ 1519084 ms  Kompression  #174  Kompression  Tiefe  60.0 mm  Frequenz 110.0/min  NICHT ENTLASTET
+ 1519204 ms  Kompression  #175  Lebenszeichen
+ 1519624 ms  Kompression  #176  Kompression  Tiefe  63.0 mm  Frequenz 110.0/min
+ 1519714 ms  Beatmung     #49   Lebenszeichen
+ 1520144 ms  Beatmung     #50   Beatmung     Volumen  520 ml  Dauer 1140 ms
+ 1520174 ms  Kompression  #177  Kompression  Tiefe  46.0 mm  Frequenz 110.0/min
+ 1520204 ms  Kompression  #178  Lebenszeichen
+ 1520714 ms  Beatmung     #51   Lebenszeichen
+ 1520716 ms  Kompression  #179  Kompression  Tiefe  49.0 mm  Frequenz 110.0/min
+ 1521204 ms  Kompression  #180  Lebenszeichen
+ 1521264 ms  Kompression  #181  Kompression  Tiefe  52.0 mm  Frequenz 110.0/min
+ 1521714 ms  Beatmung     #52   Lebenszeichen
+ 1521814 ms  Kompression  #182  Kompression  Tiefe  55.0 mm  Frequenz 110.0/min
+ 1522204 ms  Kompression  #183  Lebenszeichen
+ 1522354 ms  Kompression  #184  Kompression  Tiefe  58.0 mm  Frequenz 110.0/min
+ 1522714 ms  Beatmung     #53   Lebenszeichen
+ 1522904 ms  Kompression  #185  Kompression  Tiefe  61.0 mm  Frequenz 110.0/min  NICHT ENTLASTET
+ 1523214 ms  Kompression  #186  Lebenszeichen
+ 1523444 ms  Kompression  #187  Kompression  Tiefe  64.0 mm  Frequenz 110.0/min
+ 1523714 ms  Beatmung     #54   Lebenszeichen
+ 1523994 ms  Kompression  #188  Kompression  Tiefe  47.0 mm  Frequenz 110.0/min
+ 1524214 ms  Kompression  #189  Lebenszeichen
+ 1524534 ms  Kompression  #190  Kompression  Tiefe  50.0 mm  Frequenz 110.0/min
+ 1524724 ms  Beatmung     #55   Lebenszeichen
+ 1525084 ms  Kompression  #191  Kompression  Tiefe  53.0 mm  Frequenz 110.0/min
+ 1525214 ms  Kompression  #192  Lebenszeichen
+ 1525634 ms  Kompression  #193  Kompression  Tiefe  56.0 mm  Frequenz 110.0/min
+ 1525724 ms  Beatmung     #56   Lebenszeichen
+ 1526174 ms  Kompression  #194  Kompression  Tiefe  59.0 mm  Frequenz 110.0/min
+ 1526214 ms  Kompression  #195  Lebenszeichen
+ 1526714 ms  Kompression  #196  Kompression  Tiefe  62.0 mm  Frequenz 110.0/min  NICHT ENTLASTET
+ 1526717 ms  Beatmung     #57   Lebenszeichen
+ 1527224 ms  Kompression  #197  Lebenszeichen
+ 1527264 ms  Kompression  #198  Kompression  Tiefe  45.0 mm  Frequenz 110.0/min
+ 1527724 ms  Beatmung     #58   Lebenszeichen
+ 1528224 ms  Kompression  #199  Lebenszeichen
+ 1528724 ms  Beatmung     #59   Lebenszeichen
+ 1529224 ms  Kompression  #200  Lebenszeichen
+ 1529724 ms  Beatmung     #60   Lebenszeichen
+ 1530234 ms  Kompression  #201  Lebenszeichen
+ 1530734 ms  Beatmung     #61   Lebenszeichen
+ 1531234 ms  Kompression  #202  Lebenszeichen
+ 1531734 ms  Beatmung     #62   Lebenszeichen
+ 1532234 ms  Kompression  #203  Lebenszeichen
+ 1532254 ms  Kompression  #204  Kompression  Tiefe  48.0 mm  Frequenz 110.0/min
+ 1532734 ms  Beatmung     #63   Lebenszeichen
+ 1532804 ms  Kompression  #205  Kompression  Tiefe  51.0 mm  Frequenz 110.0/min
+ 1533234 ms  Kompression  #206  Lebenszeichen
+ 1533354 ms  Kompression  #207  Kompression  Tiefe  54.0 mm  Frequenz 110.0/min
+ 1533734 ms  Beatmung     #64   Lebenszeichen
+ 1533894 ms  Kompression  #208  Kompression  Tiefe  57.0 mm  Frequenz 110.0/min
+ 1534234 ms  Kompression  #209  Lebenszeichen
+ 1534444 ms  Kompression  #210  Kompression  Tiefe  60.0 mm  Frequenz 110.0/min
+ 1534734 ms  Beatmung     #65   Lebenszeichen
+ 1534984 ms  Kompression  #211  Kompression  Tiefe  63.0 mm  Frequenz 110.0/min  NICHT ENTLASTET
+ 1535234 ms  Kompression  #212  Lebenszeichen
+ 1535534 ms  Kompression  #213  Kompression  Tiefe  46.0 mm  Frequenz 110.0/min
