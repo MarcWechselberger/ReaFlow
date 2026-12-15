@@ -5,31 +5,17 @@ aus und zeigt sie live am OLED. Fällt ein Knoten 3 s lang aus, erscheint
 eine Meldung. Ohne angeschlossenes OLED läuft die Terminalausgabe weiter.
 
 Auf das Board kopieren (flach, ohne Ordner):
-    mpremote cp common/protocol.py common/config.py node_base/receiver.py node_base/oled.py node_base/logo.py node_base/ui.py node_base/main.py :
+    mpremote cp common/protocol.py common/config.py common/radio.py node_base/receiver.py node_base/oled.py node_base/logo.py node_base/ui.py node_base/main.py :
 """
 
 import time
 
-import espnow
-import network
-
 import config
+import radio
 import ui
-from receiver import Receiver, format_event, mac_str
+from receiver import Receiver, format_event
 
 RECV_TIMEOUT_MS = 100  # so oft wird spätestens auf Ausfälle geprüft
-
-
-def setup_radio():
-    sta = network.WLAN(network.STA_IF)
-    sta.active(True)
-    sta.disconnect()  # ESP-NOW braucht keine WLAN-Verbindung
-    sta.config(channel=config.WIFI_CHANNEL)
-    e = espnow.ESPNow()
-    e.active(True)
-    print("Basisstation MAC:", mac_str(sta.config("mac")),
-          " Kanal:", config.WIFI_CHANNEL)
-    return e
 
 
 def main():
@@ -43,7 +29,7 @@ def main():
         print("OLED nicht verfügbar:", err)
         disp = None
 
-    e = setup_radio()
+    e = radio.setup("Basisstation")
     rx = Receiver(
         names={
             config.MAC_COMPRESSION: "Kompression",
