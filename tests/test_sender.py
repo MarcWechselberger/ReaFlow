@@ -10,8 +10,8 @@ from common import protocol as p  # noqa: E402
 from common.sender import Sender  # noqa: E402
 from node_base.receiver import Receiver  # noqa: E402
 
-MAC = b"\x01\x02\x03\x04\x05\x06"
-
+#MAC = b"\x01\x02\x03\x04\x05\x06"
+MAC = b"\x8c\x94\xdfG\xbc8"
 
 class FakeRadio:
     def __init__(self, result=True):
