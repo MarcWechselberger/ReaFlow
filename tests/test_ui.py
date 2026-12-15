@@ -125,6 +125,13 @@ class TestDisplay(unittest.TestCase):
         self.assertTrue(self.d.render(100))
         self.assertEqual(self.fb.shows, 2)
 
+    def test_splash_stays_until_first_packet(self):
+        self.d.splash()
+        self.assertFalse(self.d.render(0))
+        self.assertFalse(self.d.render(1000))
+        self.d.on_event(beat("Kompression"))
+        self.assertTrue(self.d.render(2000))
+
     def test_long_values_fit(self):
         self.d.on_event(comp(depth=999.9, rate=999, not_released=True))
         self.d.on_event(vent(9999, 9999))

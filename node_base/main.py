@@ -5,7 +5,7 @@ aus und zeigt sie live am OLED. Fällt ein Knoten 3 s lang aus, erscheint
 eine Meldung. Ohne angeschlossenes OLED läuft die Terminalausgabe weiter.
 
 Auf das Board kopieren (flach, ohne Ordner):
-    mpremote cp common/protocol.py common/config.py node_base/receiver.py node_base/oled.py node_base/ui.py node_base/main.py :
+    mpremote cp common/protocol.py common/config.py node_base/receiver.py node_base/oled.py node_base/logo.py node_base/ui.py node_base/main.py :
 """
 
 import time
@@ -33,6 +33,16 @@ def setup_radio():
 
 
 def main():
+    # Logo vor dem Funkstart zeigen, damit in den 5 s keine Pakete verfallen
+    try:
+        disp = ui.Display(ui.create_display(), ticks_diff=time.ticks_diff)
+        disp.show_logo()
+        time.sleep_ms(ui.LOGO_MS)
+        disp.splash()
+    except OSError as err:
+        print("OLED nicht verfügbar:", err)
+        disp = None
+
     e = setup_radio()
     rx = Receiver(
         names={
@@ -41,12 +51,6 @@ def main():
         },
         ticks_diff=time.ticks_diff,
     )
-    try:
-        disp = ui.Display(ui.create_display(), ticks_diff=time.ticks_diff)
-        disp.splash()
-    except OSError as err:
-        print("OLED nicht verfügbar:", err)
-        disp = None
     print("Warte auf Pakete ...")
 
     while True:

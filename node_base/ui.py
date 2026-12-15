@@ -35,9 +35,10 @@ except ImportError:
 OLED_SDA = 21
 OLED_SCL = 22
 OLED_FREQ = 400_000
-OLED_CHIP = "sh1106"  # bei 0,96-Zoll-Displays meist "ssd1306"
+OLED_CHIP = "ssd1306"  # am 15.12. getestet: mit "sh1106" bleibt unser Display schwarz
 
 REFRESH_MS = 100      # höchstens so oft neu zeichnen
+LOGO_MS = 5000        # so lange steht das Startlogo
 
 # Knotenname aus receiver.py -> Kürzel in der Statuszeile
 LABELS = (("Kompression", "Komp"), ("Beatmung", "Beat"))
@@ -131,12 +132,26 @@ class Display:
 
     # --- Zeichnen ---------------------------------------------------------
 
+    def show_logo(self, tagline="CPR-Feedback"):
+        """Startlogo aus logo.py (128x48) plus Textzeile darunter anzeigen."""
+        import framebuf
+        import logo
+
+        img = framebuf.FrameBuffer(bytearray(logo.DATA), logo.WIDTH,
+                                   logo.HEIGHT, framebuf.MONO_VLSB)
+        fb = self.fb
+        fb.fill(0)
+        fb.blit(img, 0, 0)
+        fb.text(tagline, (128 - 8 * len(tagline)) // 2, 55, 1)
+        fb.show()
+
     def splash(self, line1="ReaFlow", line2="Warte auf Knoten"):
         fb = self.fb
         fb.fill(0)
         fb.text(line1, (128 - 8 * len(line1)) // 2, 20, 1)
         fb.text(line2, (128 - 8 * len(line2)) // 2, 36, 1)
         fb.show()
+        self._dirty = False  # stehen lassen, bis das erste Paket kommt
 
     def lines(self):
         """Die Textzeilen des Bildschirms (auch für Tests)."""
