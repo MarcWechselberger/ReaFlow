@@ -1,35 +1,44 @@
 """OLED-Anzeige der Basisstation.
 
 Aufteilung:
-    oled.py  Treiber für SH1106/SSD1306, braucht machine und framebuf
-    ui.py    was angezeigt wird
+    oled.py       Treiber für SH1106/SSD1306, braucht machine und framebuf
+    cycle_fsm.py  Phase, Zyklen und Auswertung der Reanimation
+    ui.py         was angezeigt wird
 
 Display zeichnet in jedes Objekt mit FrameBuffer-Schnittstelle (fill, text,
 hline, fill_rect, show). machine wird erst in create_display() importiert,
 daher läuft Display auch am PC und lässt sich mit einem Fake testen.
 
-Bildschirm (128x64, 16 Zeichen pro Zeile, Schrift 8x8 ohne Umlaute):
+Live-Bildschirm (128x64, 16 Zeichen pro Zeile, Schrift 8x8 ohne Umlaute):
 
-    Komp ok  Beat --
+    Komp ok  Beat ok
     ----------------
     Frequenz 110/min
     Tiefe   56.0 mm
-    Serie 12   ENTL!     <- invertiert, wenn nicht vollständig entlastet
+    Serie 12   ENTL!     <- KOMPRESSION; invertiert, wenn nicht entlastet
+    Pause       4 s      <- PAUSE; invertiert ab HANDS_OFF_MAX_MS
     ----------------
     Beatm. 2  940 ms
     Volumen  470 ml
 
-"Serie" zählt die Kompressionen seit der letzten Beatmung, "Beatm." die
-Beatmungen seit der letzten Kompression. Damit lässt sich der 30:2-Zyklus
-schon ablesen, bevor cycle_fsm.py fertig ist.
+Nach dem Ende der Reanimation (AUSWERTUNG):
 
-LED-Ring und Metronom kommen nach M2 dazu.
+    Auswertung  2:26
+    Zyklen ok    5/6
+    Frequenz    100%     <- Anteil der Kompressionen im Zielbereich
+    Tiefe        95%
+    Entlastung   90%
+    Volumen     100%
+    Pause max    6 s
+    CCF          75%
 """
 
 try:
     import protocol  # auf dem ESP32 liegen alle Dateien flach im Dateisystem
+    import cycle_fsm
 except ImportError:
     from common import protocol
+    import cycle_fsm
 
 # Pins laut Projektplan (Basis, DevKit)
 OLED_SDA = 21
@@ -70,65 +79,111 @@ def create_display(sda=OLED_SDA, scl=OLED_SCL, chip=OLED_CHIP, addr=None,
     return OLED(i2c, addr=addr, chip=chip, flip=flip)
 
 
+def _pct_str(pct):
+    return "--" if pct is None else "%d%%" % pct
+
+
+def evaluation_lines(fsm):
+    """Die Auswertung als 8 Zeilen zu höchstens 16 Zeichen (auch fürs Terminal)."""
+    s = fsm.stats
+    secs = fsm.duration_ms() // 1000
+    return [
+        "Auswertung %2d:%02d" % (secs // 60, secs % 60),
+        "Zyklen ok %6s" % ("%d/%d" % (s.cycles_ok, s.cycles)),
+        "Frequenz %7s" % _pct_str(s.rate_ok_pct()),
+        "Tiefe %10s" % _pct_str(s.depth_ok_pct()),
+        "Entlastung %5s" % _pct_str(s.released_ok_pct()),
+        "Volumen %8s" % _pct_str(s.volume_ok_pct()),
+        "Pause max %4d s" % (s.hands_off_max_ms // 1000),
+        "CCF %12s" % _pct_str(fsm.ccf_pct()),
+    ]
+
+
 class Display:
-    """Hält den Anzeigezustand und zeichnet ihn bei Änderung neu.
+    """Zeichnet Live-Werte und Auswertung, sobald sich der Bildinhalt ändert.
 
     fb:         Treiber (oled.OLED) oder Fake mit derselben Schnittstelle
+    fsm:        cycle_fsm.CycleFSM, liefert Phase, Serie und Auswertung
     ticks_diff: auf dem ESP32 time.ticks_diff übergeben
     """
 
-    def __init__(self, fb, ticks_diff=None, refresh_ms=REFRESH_MS):
+    def __init__(self, fb, fsm, ticks_diff=None, refresh_ms=REFRESH_MS):
         self.fb = fb
+        self.fsm = fsm
         self.diff = ticks_diff or _default_diff
         self.refresh_ms = refresh_ms
         self.online = {name: False for name, _ in LABELS}
 
-        # Kompression
+        # letzte Messwerte, bleiben bis zum nächsten Paket stehen
         self.rate = None
         self.depth = None
         self.not_released = False
-        self.series = 0
-        # Beatmung
         self.volume = None
         self.duration = None
-        self.breaths = 0
 
-        self._in_pause = False
-        self._dirty = True
+        self._hold_splash = False
+        self._shown = None        # zuletzt gezeichneter Inhalt
         self._last_show = None
 
     # --- Eingänge aus main.py ---------------------------------------------
 
     def on_event(self, ev):
         """Ein Event aus receiver.Receiver.handle() übernehmen."""
-        if ev.node in self.online and not self.online[ev.node]:
+        self._hold_splash = False
+        if ev.node in self.online:
             self.online[ev.node] = True
-            self._dirty = True
 
         p = ev.packet
         if p.typ == protocol.TYP_COMPRESSION:
-            if self._in_pause:
-                self._in_pause = False
-                self.series = 0
-            self.series += 1
             self.rate = protocol.rate_per_min(p)
             self.depth = protocol.depth_mm(p)
             self.not_released = protocol.not_released(p)
-            self._dirty = True
         elif p.typ == protocol.TYP_VENTILATION:
-            if not self._in_pause:
-                self._in_pause = True
-                self.breaths = 0
-            self.breaths += 1
             self.volume = p.wert1
             self.duration = p.wert2
-            self._dirty = True
 
     def on_timeout(self, name):
         """Ein Knoten ist ausgefallen (receiver.Receiver.check_timeouts())."""
-        if self.online.get(name):
+        if name in self.online:
             self.online[name] = False
-            self._dirty = True
+
+    # --- Bildinhalt -------------------------------------------------------
+
+    def lines(self, now_ms):
+        """(Zeilen, invertierte Zeilennummern) des aktuellen Bildschirms."""
+        fsm = self.fsm
+        if fsm.state == cycle_fsm.EVALUATION:
+            return evaluation_lines(fsm), ()
+
+        status = "  ".join(
+            "%s %s" % (short, "ok" if self.online[name] else "--")
+            for name, short in LABELS)
+        rate = "--" if self.rate is None else "%d" % round(self.rate)
+        depth = "--" if self.depth is None else "%.1f" % self.depth
+        vol = "--" if self.volume is None else "%d" % self.volume
+        dur = "--" if self.duration is None else "%d" % self.duration
+
+        inverted = ()
+        if fsm.state == cycle_fsm.PAUSE:
+            phase = "Pause %6d s" % (fsm.hands_off_ms(now_ms) // 1000)
+            if fsm.hands_off_exceeded(now_ms):
+                inverted = (3,)
+        elif fsm.state == cycle_fsm.COMPRESSION:
+            phase = "Serie %2d%s" % (fsm.series,
+                                     "   ENTL!" if self.not_released else "")
+            if self.not_released:
+                inverted = (3,)
+        else:
+            phase = "Bereit"
+
+        return [
+            status,
+            "Frequenz %3s/min" % rate,
+            "Tiefe   %4s mm" % depth,
+            phase,
+            "Beatm. %d %4s ms" % (fsm.breaths, dur),
+            "Volumen %4s ml" % vol,
+        ], inverted
 
     # --- Zeichnen ---------------------------------------------------------
 
@@ -146,60 +201,51 @@ class Display:
         fb.show()
 
     def splash(self, line1="ReaFlow", line2="Warte auf Knoten"):
+        """Startbildschirm; bleibt stehen, bis das erste Paket kommt."""
         fb = self.fb
         fb.fill(0)
         fb.text(line1, (128 - 8 * len(line1)) // 2, 20, 1)
         fb.text(line2, (128 - 8 * len(line2)) // 2, 36, 1)
         fb.show()
-        self._dirty = False  # stehen lassen, bis das erste Paket kommt
+        self._hold_splash = True
+        self._shown = None
 
-    def lines(self):
-        """Die Textzeilen des Bildschirms (auch für Tests)."""
-        status = "  ".join(
-            "%s %s" % (short, "ok" if self.online[name] else "--")
-            for name, short in LABELS)
-        rate = "--" if self.rate is None else "%d" % round(self.rate)
-        depth = "--" if self.depth is None else "%.1f" % self.depth
-        vol = "--" if self.volume is None else "%d" % self.volume
-        dur = "--" if self.duration is None else "%d" % self.duration
-        return [
-            status,
-            "Frequenz %3s/min" % rate,
-            "Tiefe   %4s mm" % depth,
-            "Serie %2d%s" % (self.series, "   ENTL!" if self.not_released else ""),
-            "Beatm. %d %4s ms" % (self.breaths, dur),
-            "Volumen %4s ml" % vol,
-        ]
-
-    def draw(self):
-        fb = self.fb
-        status, rate, depth, series, breath, vol = self.lines()
-        fb.fill(0)
-        fb.text(status, 0, 0, 1)
-        fb.hline(0, 10, 128, 1)
-        fb.text(rate, 0, 13, 1)
-        fb.text(depth, 0, 22, 1)
-        if self.not_released:
-            fb.fill_rect(0, 30, 128, 10, 1)
-            fb.text(series, 0, 31, 0)
+    def _row(self, text, y, inverted):
+        if inverted:
+            self.fb.fill_rect(0, y - 1, 128, 10, 1)
+            self.fb.text(text, 0, y, 0)
         else:
-            fb.text(series, 0, 31, 1)
+            self.fb.text(text, 0, y, 1)
+
+    def draw(self, lines, inverted):
+        fb = self.fb
+        fb.fill(0)
+        if len(lines) == 8:                       # Auswertung
+            for i, text in enumerate(lines):
+                self._row(text, 8 * i, i in inverted)
+            return
+        ys = (0, 13, 22, 31, 46, 56)
+        for i, text in enumerate(lines):
+            self._row(text, ys[i], i in inverted)
+        fb.hline(0, 10, 128, 1)
         fb.hline(0, 42, 128, 1)
-        fb.text(breath, 0, 46, 1)
-        fb.text(vol, 0, 56, 1)
 
     def render(self, now_ms):
-        """Neu zeichnen, wenn sich etwas geändert hat und REFRESH_MS vorbei sind.
+        """Neu zeichnen, wenn sich der Inhalt geändert hat und REFRESH_MS vorbei sind.
 
         Gibt True zurück, wenn das Display aktualisiert wurde.
         """
-        if not self._dirty:
+        if self._hold_splash:
             return False
         if (self._last_show is not None
                 and self.diff(now_ms, self._last_show) < self.refresh_ms):
             return False
-        self.draw()
+        lines, inverted = self.lines(now_ms)
+        content = (lines, inverted)
+        if content == self._shown:
+            return False
+        self.draw(lines, inverted)
         self.fb.show()
-        self._dirty = False
+        self._shown = content
         self._last_show = now_ms
         return True
