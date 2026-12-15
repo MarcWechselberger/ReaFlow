@@ -1,12 +1,11 @@
 """Hauptschleife der Basisstation (ESP-NOW-Empfang).
 
-Stand M1: empfängt die Pakete der Sensorknoten, decodiert sie und gibt sie
-im Terminal aus. Fällt ein Knoten 3 s lang aus, erscheint eine Meldung.
+Empfängt die Pakete der Sensorknoten, decodiert sie, gibt sie im Terminal
+aus und zeigt sie live am OLED. Fällt ein Knoten 3 s lang aus, erscheint
+eine Meldung. Ohne angeschlossenes OLED läuft die Terminalausgabe weiter.
 
 Auf das Board kopieren (flach, ohne Ordner):
-    common/protocol.py, common/config.py, node_base/receiver.py, node_base/main.py
-z. B. mit:
-    mpremote cp common/protocol.py common/config.py node_base/receiver.py node_base/main.py :
+    mpremote cp common/protocol.py common/config.py node_base/receiver.py node_base/oled.py node_base/ui.py node_base/main.py :
 """
 
 import time
@@ -15,6 +14,7 @@ import espnow
 import network
 
 import config
+import ui
 from receiver import Receiver, format_event, mac_str
 
 RECV_TIMEOUT_MS = 100  # so oft wird spätestens auf Ausfälle geprüft
@@ -41,6 +41,12 @@ def main():
         },
         ticks_diff=time.ticks_diff,
     )
+    try:
+        disp = ui.Display(ui.create_display(), ticks_diff=time.ticks_diff)
+        disp.splash()
+    except OSError as err:
+        print("OLED nicht verfügbar:", err)
+        disp = None
     print("Warte auf Pakete ...")
 
     while True:
@@ -50,9 +56,15 @@ def main():
             ev = rx.handle(mac, msg, now)
             if ev:
                 print(format_event(ev))
+                if disp:
+                    disp.on_event(ev)
         for name in rx.check_timeouts(now):
             print("%8d ms  AUSFALL: %s sendet seit %d s nichts"
                   % (now, name, rx.timeout_ms // 1000))
+            if disp:
+                disp.on_timeout(name)
+        if disp:
+            disp.render(now)
 
 
 main()
