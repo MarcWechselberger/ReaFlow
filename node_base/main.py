@@ -2,15 +2,16 @@
 
 Empfängt die Pakete der Sensorknoten, gibt sie an die Zustandsmaschine
 (cycle_fsm.py) weiter und zeigt Live-Werte, Pausen und am Ende die
-Auswertung am OLED. Im Terminal erscheinen Pakete, Phasenwechsel und
-abgeschlossene Zyklen. Ohne angeschlossenes OLED läuft alles außer der
-Anzeige weiter.
+Auswertung am OLED. Der LED-Ring (ledring.py) gibt Ampelfeedback für Tiefe
+und Volumen und blinkt rot, wenn die Pause zu lang wird. Im Terminal
+erscheinen Pakete, Phasenwechsel und abgeschlossene Zyklen. Ohne OLED oder
+LED-Ring läuft alles außer der jeweiligen Anzeige weiter.
 
 Taster (GPIO27 gegen GND): während einer Reanimation beendet er sie und
 zeigt die Auswertung, sonst setzt er auf "Bereit" zurück.
 
 Auf das Board kopieren (flach, ohne Ordner):
-    mpremote cp common/protocol.py common/config.py common/radio.py node_base/receiver.py node_base/cycle_fsm.py node_base/oled.py node_base/logo.py node_base/ui.py node_base/main.py :
+    mpremote cp common/protocol.py common/config.py common/radio.py node_base/receiver.py node_base/cycle_fsm.py node_base/oled.py node_base/logo.py node_base/ui.py node_base/ledring.py node_base/main.py :
 """
 
 import time
@@ -19,6 +20,7 @@ from machine import Pin
 
 import config
 import cycle_fsm
+import ledring
 import radio
 import ui
 from receiver import Receiver, format_event
@@ -62,6 +64,13 @@ def main():
         print("OLED nicht verfügbar:", err)
         disp = None
 
+    try:
+        ring = ledring.Ring(ledring.create_ring(), fsm, ticks_diff=time.ticks_diff)
+        ring.render(time.ticks_ms())
+    except Exception as err:  # z. B. ValueError bei falschem Pin
+        print("LED-Ring nicht verfügbar:", err)
+        ring = None
+
     button = Pin(BUTTON_PIN, Pin.IN, Pin.PULL_UP)
     button_was_down = False
     last_press_ms = time.ticks_ms()
@@ -88,6 +97,8 @@ def main():
                 fsm.on_event(ev)
                 if disp:
                     disp.on_event(ev)
+                if ring:
+                    ring.on_event(ev)
 
         for name in rx.check_timeouts(now):
             print("%8d ms  AUSFALL: %s sendet seit %d s nichts"
@@ -111,6 +122,8 @@ def main():
         report_state(now, fsm, old_state, old_cycles)
         if disp:
             disp.render(now)
+        if ring:
+            ring.render(now)
 
 
 main()
