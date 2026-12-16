@@ -3,15 +3,17 @@
 Empfängt die Pakete der Sensorknoten, gibt sie an die Zustandsmaschine
 (cycle_fsm.py) weiter und zeigt Live-Werte, Pausen und am Ende die
 Auswertung am OLED. Der LED-Ring (ledring.py) gibt Ampelfeedback für Tiefe
-und Volumen und blinkt rot, wenn die Pause zu lang wird. Im Terminal
-erscheinen Pakete, Phasenwechsel und abgeschlossene Zyklen. Ohne OLED oder
-LED-Ring läuft alles außer der jeweiligen Anzeige weiter.
+und Volumen und blinkt rot, wenn die Pause zu lang wird. Das Metronom
+(metronome.py) klickt während der Kompressionen im Zieltakt; dauert die
+Pause länger als 10 s, ertönt ein Warnton. Im Terminal
+erscheinen Pakete, Phasenwechsel und abgeschlossene Zyklen. Ohne OLED,
+LED-Ring oder Buzzer läuft alles außer der jeweiligen Ausgabe weiter.
 
 Taster (GPIO27 gegen GND): während einer Reanimation beendet er sie und
 zeigt die Auswertung, sonst setzt er auf "Bereit" zurück.
 
 Auf das Board kopieren (flach, ohne Ordner):
-    mpremote cp common/protocol.py common/config.py common/radio.py node_base/receiver.py node_base/cycle_fsm.py node_base/oled.py node_base/logo.py node_base/ui.py node_base/ledring.py node_base/main.py :
+    mpremote cp common/protocol.py common/config.py common/radio.py node_base/receiver.py node_base/cycle_fsm.py node_base/oled.py node_base/logo.py node_base/ui.py node_base/ledring.py node_base/metronome.py node_base/main.py :
 """
 
 import time
@@ -21,6 +23,7 @@ from machine import Pin
 import config
 import cycle_fsm
 import ledring
+import metronome
 import radio
 import ui
 from receiver import Receiver, format_event
@@ -28,6 +31,18 @@ from receiver import Receiver, format_event
 RECV_TIMEOUT_MS = 100  # so oft wird spätestens auf Ausfälle und Pausen geprüft
 BUTTON_PIN = 27        # laut Projektplan, interner Pull-up, gegen GND schalten
 DEBOUNCE_MS = 300
+# OLED.show() braucht über I2C 32 ms (gemessen am 16.12.). Steht ein Klick
+# so kurz bevor (oder läuft gerade), wird erst in der nächsten Runde gezeichnet.
+RENDER_GUARD_MS = 40
+
+
+def next_sound_ms(sounds, now, limit):
+    """ms bis zum nächsten Tonwechsel von Metronom oder Warnton, höchstens limit."""
+    for s in sounds:
+        wait = s.wait_ms(now)
+        if wait is not None and wait < limit:
+            limit = wait
+    return limit
 
 
 def print_cycle(now, c):
@@ -71,6 +86,20 @@ def main():
         print("LED-Ring nicht verfügbar:", err)
         ring = None
 
+    # Warnton zuerst: Endet die Pause mit einer Kompression, schaltet sein
+    # stop() den Buzzer aus, bevor das Metronom den ersten Klick spielt.
+    try:
+        buzzer = metronome.create_buzzer()
+        sounds = (
+            metronome.HandsOffAlarm(buzzer, fsm, ticks_diff=time.ticks_diff,
+                                    ticks_add=time.ticks_add),
+            metronome.Metronome(buzzer, fsm, ticks_diff=time.ticks_diff,
+                                ticks_add=time.ticks_add),
+        )
+    except Exception as err:
+        print("Buzzer nicht verfügbar:", err)
+        sounds = ()
+
     button = Pin(BUTTON_PIN, Pin.IN, Pin.PULL_UP)
     button_was_down = False
     last_press_ms = time.ticks_ms()
@@ -86,7 +115,7 @@ def main():
     print("Warte auf Pakete ...")
 
     while True:
-        mac, msg = e.recv(RECV_TIMEOUT_MS)
+        mac, msg = e.recv(next_sound_ms(sounds, time.ticks_ms(), RECV_TIMEOUT_MS))
         now = time.ticks_ms()
         old_state, old_cycles = fsm.state, len(fsm.cycles)
 
@@ -120,6 +149,10 @@ def main():
 
         fsm.tick(now)
         report_state(now, fsm, old_state, old_cycles)
+        for s in sounds:
+            s.update(time.ticks_ms())
+        if next_sound_ms(sounds, time.ticks_ms(), RENDER_GUARD_MS) < RENDER_GUARD_MS:
+            continue  # Ton steht an: Anzeige wartet eine Runde
         if disp:
             disp.render(now)
         if ring:
